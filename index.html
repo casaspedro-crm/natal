@@ -282,11 +282,12 @@ h2.disp{font-size:clamp(30px,9vw,40px);font-weight:900;text-align:center;text-sh
       <div class="tabs" role="tablist">
                 <button class="on" role="tab" data-tab="pCesta">Cestas de Natal</button>
         <button role="tab" data-tab="pVinho">Vinhos e espumantes</button>
+        <button role="tab" data-tab="pCeia">Ceia de Ano Novo</button>
       </div>
 
-      <div class="panel" id="pCeia" role="tabpanel" style="display:none">
+      <div class="panel" id="pCeia" role="tabpanel">
         <div class="sheet">
-          <h3>Ceia pronta, é só aquecer</h3>
+          <h3>Ceia de Ano Novo pronta, é só aquecer</h3>
           <p class="hint" id="ceiaHint"></p>
           <ul class="lines" id="ceiaLines"></ul>
           <div class="total"><span>Total estimado</span><b id="ceiaTotal"></b></div>
@@ -294,7 +295,7 @@ h2.disp{font-size:clamp(30px,9vw,40px);font-weight:900;text-align:center;text-sh
             <a class="btn vinho" id="ceiaCart" target="_blank" rel="noopener">Quero essa ceia</a>
             <a class="btn sm" id="ceiaBuild" target="_blank" rel="noopener" style="background:transparent;border:1.5px solid var(--vinho);box-shadow:none">Prefiro montar do meu jeito</a>
           </div>
-          <div class="pills"><span>Encomendas até 20/12</span><span>Entrega ou retirada em 24/12</span><span>Embalagem forneável</span></div>
+          <div class="pills"><span>Encomendas até 26/12</span><span>Recebimento ou retirada em 31/12</span><span>Embalagem forneável</span></div>
         </div>
         <div class="ipps">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F4E8D4" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-9C1.2 8.8 3 5 6.6 5c2.2 0 3.6 1.3 5.4 3.2C13.8 6.3 15.2 5 17.4 5 21 5 22.8 8.8 21.3 12 19 16.6 12 21 12 21z"/></svg>
@@ -368,7 +369,7 @@ const CONFIG = {
   appIOS: "https://apps.apple.com/br/app/casas-pedro/id1500013171",
   appAndroid: "https://play.google.com/store/search?q=casas%20pedro&c=apps", // trocar pelo link direto do app na Play Store
   entregaTxt: "Receba em casa em até 1 dia ou retire na loja, sem pagar frete. Frete grátis acima de R$ 120*.",
-  fine: "*Conforme região de entrega. Desconto do app conforme regras do aplicativo. Preços consultados em 16/12/2026 e sujeitos a alteração no site."
+  fine: "*Conforme região de entrega. A ceia de Ano Novo tem encomendas até 26/12 e recebimento ou retirada em 31/12 (retirada até 15h, entrega até 16h), enquanto durarem os estoques e conforme CEP atendido. Desconto do app conforme regras do aplicativo. Preços consultados em 16/12/2026 e sujeitos a alteração no site."
 };
 
 const P = { // catálogo (SKU, nome, preço, imagem)
@@ -521,7 +522,7 @@ const sum = list => list.reduce((s,[k,q])=>s+P[k].p*q,0);
 function fillOptions(){
   const G = GROUPS[group];
   $("#g4kicker").textContent = `Sua ceia pra ${G.label}`;
-  $("#ceiaHint").textContent = `Nossa sugestão pra ${G.label}: pratos principais, entradas e acompanhamentos na medida.`;
+  $("#ceiaHint").textContent = `A de Natal já encerrou, mas a virada tá garantida: sugestão pra ${G.label}, enquanto durarem os estoques.`;
   $("#ceiaLines").innerHTML = G.ceia.map(line).join("");
   $("#ceiaTotal").textContent = fmt(sum(G.ceia));
   $("#ceiaCart").href = cartLink(G.ceia);
@@ -534,7 +535,7 @@ function fillOptions(){
   $("#vinhoTotal").textContent = fmt(sum(G.vinhos));
   $("#vinhoCart").href = cartLink(G.vinhos);
   $("#vinhoAll").href = withUtm(`${CONFIG.site}/produtos/vinhos-e-espumantes`);
-  $("#carrinhoFinal").href = cartLink(G.vinhos);
+  $("#carrinhoFinal").href = cartLink([...G.ceia, ...G.vinhos]);
 }
 
 /* Card 5 */
