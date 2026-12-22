@@ -280,12 +280,11 @@ h2.disp{font-size:clamp(30px,9vw,40px);font-weight:900;text-align:center;text-sh
       <p class="kicker" id="g4kicker">Sua ceia</p>
       <h2 class="disp">Monte sua mesa</h2>
       <div class="tabs" role="tablist">
-        <button class="on" role="tab" data-tab="pCeia">Ceia pronta</button>
-        <button role="tab" data-tab="pCesta">Cestas</button>
+                <button class="on" role="tab" data-tab="pCesta">Cestas de Natal</button>
         <button role="tab" data-tab="pVinho">Vinhos e espumantes</button>
       </div>
 
-      <div class="panel on" id="pCeia" role="tabpanel">
+      <div class="panel" id="pCeia" role="tabpanel" style="display:none">
         <div class="sheet">
           <h3>Ceia pronta, é só aquecer</h3>
           <p class="hint" id="ceiaHint"></p>
@@ -303,7 +302,7 @@ h2.disp{font-size:clamp(30px,9vw,40px);font-weight:900;text-align:center;text-sh
         </div>
       </div>
 
-      <div class="panel" id="pCesta" role="tabpanel">
+      <div class="panel on" id="pCesta" role="tabpanel">
         <div class="sheet">
           <h3>Cesta de Natal</h3>
           <p class="hint">Pra completar a mesa ou presentear quem você ama.</p>
@@ -369,7 +368,7 @@ const CONFIG = {
   appIOS: "https://apps.apple.com/br/app/casas-pedro/id1500013171",
   appAndroid: "https://play.google.com/store/search?q=casas%20pedro&c=apps", // trocar pelo link direto do app na Play Store
   entregaTxt: "Receba em casa em até 1 dia ou retire na loja, sem pagar frete. Frete grátis acima de R$ 120*.",
-  fine: "*Conforme região de entrega. A ceia pronta tem entrega ou retirada só em 24/12, com encomendas até 20/12. Desconto do app conforme regras do aplicativo. Preços consultados em 16/12/2026 e sujeitos a alteração no site."
+  fine: "*Conforme região de entrega. Desconto do app conforme regras do aplicativo. Preços consultados em 16/12/2026 e sujeitos a alteração no site."
 };
 
 const P = { // catálogo (SKU, nome, preço, imagem)
@@ -535,7 +534,7 @@ function fillOptions(){
   $("#vinhoTotal").textContent = fmt(sum(G.vinhos));
   $("#vinhoCart").href = cartLink(G.vinhos);
   $("#vinhoAll").href = withUtm(`${CONFIG.site}/produtos/vinhos-e-espumantes`);
-  $("#carrinhoFinal").href = cartLink([...G.ceia, ...G.vinhos]);
+  $("#carrinhoFinal").href = cartLink(G.vinhos);
 }
 
 /* Card 5 */
